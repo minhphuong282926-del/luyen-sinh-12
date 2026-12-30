@@ -211,6 +211,31 @@ mark{color:inherit;font-weight:700;padding:.06em .16em;margin:0 -.06em;border-ra
  .ds{flex-direction:column;align-items:stretch}.chon button{flex:1}
  .day .nut{padding:14px 18px}.kq .nut{width:100%}
 }
+/* ôn gấp: đồng cỏ ban đêm */
+body.dem{background:#1d2457;color:#fff}html:has(body.dem){background:#1d2457}
+.gap h1{font-size:clamp(34px,9.4vw,64px);margin:6px 0 10px}.gap .khuyen{font-size:18px;max-width:46ch}.gap .nho{color:#ccd3ff;margin-top:14px}
+.gap .nut{background:#ffd21f;color:var(--ink)}.gap .nut:hover{background:#ffe04a}
+.gap .nut.phu{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.gap .nut.phu:hover{background:#333c80}
+.gap .am{color:#fff}.gap :focus-visible{outline-color:#ffd21f}
+.dom-sv{width:100%;height:auto;border-radius:28px;background:#121742;margin-top:16px}
+.dom{animation:dom 2.8s var(--c) ease-in-out infinite alternate}@keyframes dom{from{opacity:.65}to{opacity:1}}
+.dem-so{margin:12px 0 0}.dem-so b{font-size:20px;margin-right:6px}
+.gap h2,.kq .dls{margin-top:34px}.gap h2{font-size:21px;margin-bottom:10px}.kq .dls{margin-top:14px}
+.dls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;color:var(--ink);border-radius:20px;padding:14px 16px;font-size:15px;line-height:1.35}
+.dl:hover{background:#fff6cf}.dl span{flex:1;min-width:0}.dl b{display:block;font-size:17px}.dl small{flex:none;font-size:14px;color:var(--mut)}
+.dl i{flex:none;width:16px;height:16px;border-radius:50%;border:2.5px solid var(--ink)}.dl.xong i{background:#ffd21f}.dl.yeu small{color:var(--sai);font-weight:700}
+.luat{background:#fff;color:var(--ink);border-radius:28px;padding:22px}
+.tl-dau{display:flex;gap:16px;align-items:center;justify-content:space-between}.tl-dau h1{font-size:clamp(27px,7vw,44px);line-height:1.15;margin:0}.tl-dau svg{flex:none;width:clamp(104px,28vw,170px);height:auto;overflow:visible}
+.chu-l{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;background:#ffe04a;border-radius:16px;padding:14px 18px;margin:16px 0 14px;max-width:none}
+.cot{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;color:var(--mut);margin:0 0 4px;max-width:none}
+.bl>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:11px 0;border-top:1.5px solid #d9e2dc;line-height:1.35;overflow-wrap:anywhere}.bl b{color:var(--dung)}
+.luots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;align-items:start}.luots h3{margin:0;font-size:19px;line-height:1.3}.luots h3 i{font-style:normal;font-size:14px;color:var(--sai);margin-left:8px}
+.luots .chu-l{font-size:18px;padding:10px 14px;margin:10px 0}.luots .dong{padding:9px 0;min-height:48px;border-radius:0;border-top:1.5px solid #d9e2dc}.luots .bang{gap:0;margin:0}
+.nut-dem{position:relative;display:block;width:100%;text-align:left;border-radius:28px;overflow:hidden;background:#121742;color:#fff;margin:14px 0 30px}
+.nut-dem .dom-sv{margin:0;border-radius:0}.nut-dem div{padding:20px 22px 0}.nut-dem b{display:block;font:800 clamp(25px,6.6vw,36px)/1.2 var(--to)}.nut-dem span{display:block;font-size:16px;margin-top:4px;max-width:52ch}
+.nut-dem:hover{background:#1a2158}
+@media(max-width:720px){.dls,.luots{grid-template-columns:1fr}.luat{padding:18px 16px}.gap .hang.dai .nut{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.no .vo{display:none}}
 </style>
 </head>
@@ -375,23 +400,23 @@ const TANG=[
 ];
 const MEP='M0 0H1200V10'+[...Array(20)].map((_,i)=>`q-30 ${[22,12,28,16][i%4]} -60 0`).join('')+'z';
 function nha(){
-  const sai=ALL.filter(q=>S[q.id]===0),den=NHO.filter(sapQuen),nh=NHO.filter(daNho).length,con=NHO.filter(c=>!daNho(c));
+  const gio=conGio(),sai=ALL.filter(q=>S[q.id]===0),den=NHO.filter(sapQuen),nh=NHO.filter(daNho).length,con=NHO.filter(c=>!daNho(c));
   const hon=innerWidth>720?9:4,khac=tron(Z).filter((g,i,a)=>a.findIndex(z=>taGene(z)===taGene(g))===i),bay=[...khac,...tron(Z.filter(g=>!khac.includes(g)))].slice(0,hon),cho=innerWidth>720?[4,14,24,35,46,57,68,78,88]:[3,28,53,77];
   const o=(id,b,t,g,k='')=>`<button id="${id}" class="${k}"><b>${b}</b><span>${t}</span>${thu(g)}</button>`;
   M.innerHTML=`<section class="canh"><svg class="nang" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="#ffd84a"/></svg><div class="troi"><svg class="may" style="top:128px;left:62%" viewBox="0 0 110 50"><path d="M20 44a16 16 0 0 1 4-31A22 22 0 0 1 64 14a16 16 0 0 1 24 6 12 12 0 0 1 0 24z" fill="#fff"/></svg></div>
   <div class="tam"><h1>Luyện Sinh 12</h1><p>${nh===NHO.length?'Bạn đã nhớ hết các câu rồi. Ôn lại cho chắc nhé.':Z.length<27?'Cứ nhớ 5 câu là nở một bạn thú mới.':'Đủ bộ 27 bạn thú rồi! Học nốt mấy câu còn lại nhé.'}</p>
-  <div class="hang">${den.length?`<button class="nut" id="h">Ôn lại ${den.length} câu sắp quên</button>`:''}${con.length?`<button class="nut ${den.length?'phu':''}" id="ht">${nh?'Học tiếp':'Học'} ${Math.min(5,con.length)} câu${Z.length<27?', ấp một trứng':''}</button>`:''}</div>
+  <div class="hang">${gio?`<button class="nut" id="g2">Ôn gấp, còn ${gio} nữa thi</button>`:''}${den.length?`<button class="nut ${gio?'phu':''}" id="h">Ôn lại ${den.length} câu sắp quên</button>`:''}${con.length?`<button class="nut ${den.length||gio?'phu':''}" id="ht">${nh?'Học tiếp':'Học'} ${Math.min(5,con.length)} câu${Z.length<27?', ấp một trứng':''}</button>`:''}</div>
   <div class="loi" id="loi" aria-live="polite"></div></div>
   <div class="co"><svg viewBox="0 0 1200 196" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q200 0 460 56T940 40T1200 62V196H0z" fill="#93dd6f"/><path d="M0 128Q260 76 560 116T1200 104V196H0z" fill="#5cc25a"/></svg><div class="tam" style="position:static">
   ${bay.map((g,i)=>`<button class="con-thu" data-g="${g}" aria-label="Bạn thú ${g}, bấm để nghe mẹo" style="--l:${cho[i]}%;--b:${[34,62,22,52][i%4]}px;--t:${3+i%3}s;--d:${i%2?-14:14}px">${thu(g)}</button>`).join('')}${con.length&&bay.length<hon?`<button class="con-thu trung" id="tr" aria-label="Quả trứng, bấm để học 5 câu" style="--l:${cho[bay.length]}%;--b:18px;--t:9s;--d:0px">${trungS}</button>`:''}</div></div></section>
-  <section class="bai-co"><div class="tam"><h2>Luyện nhanh</h2><div class="lam">
+  <section class="bai-co"><div class="tam"><button class="nut-dem" id="g1"><div><b>Ôn gấp với ${LUAT.length} luật</b><span>248 câu của đề cương gom lại thành ${LUAT.length} luật. Đọc một luật, làm thử 3 câu là xong. Đã qua ${soXong()} luật.</span></div>${demDom(150)}</button><h2>Luyện nhanh</h2><div class="lam">
   ${o('tb','Bầy thú của bạn',`${Z.length}/27 kiểu gene. Vào coi và cho lai thử`,Z[Z.length-1],'rong2')}
   ${o('t','20 câu trộn',`Lấy từ ${ALL.length} câu`,'aaBbDd')}${o('d','Đúng sai',`${DS.length} câu, mỗi câu 4 ý`,'Aabbdd')}
   ${o('cn','Cặp dễ nhầm',`${CAP.length} nhóm hay bị gài`,'aabbDd')}${o('gc','Đáp án gốc sai',`${GOC.length} câu đã giải lại`,'AaBbdd')}
   ${sai.length?o('s','Câu bạn làm sai',`Làm lại ${sai.length} câu`,'aaBbdd'):''}</div></div></section>
   ${TANG.map(([t,p,a,b,m,h,v],k)=>`<section class="tang" style="--dat:${m};--ham:${h}"><svg class="mep" viewBox="0 0 1200 26" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="${MEP}" fill="${k?TANG[k-1][4]:'#5cc25a'}"/></svg><div class="tam"><div class="dt"><div><h2>${t}</h2><p>${p}</p></div>${v}</div><div class="gia">${DB.slice(a,b).map((x,j)=>{const i=a+j,n=x.q.filter(q=>S[q.id]===1).length,T=NHO.filter(c=>c.b===i),q=T.filter(daNho).length;
     return `<div class="phong ${j||b-a===4?'':b-a===5?'to4':'to2'}"><button class="muc" data-i="${i}" style="background:${TRANH[i][0]}">${den10(q,T.length)}${oBai(i,n/x.q.length)}<b>${x.t}</b><small>Nhớ ${q}/${T.length}<br>Làm đúng ${n}/${x.q.length}</small></button></div>`}).join('')}</div></div></section>`).join('')}
-  <section class="day-hang"><div class="tam"><p>Đèn trong phòng sáng dần khi bạn nhớ thêm câu. Làm đúng hết một bài thì bạn nhỏ của bài đó nở hoa trên đầu.</p><p style="margin-top:8px">${nutAm()}</p><p>Kết quả chỉ lưu trên máy của bạn.${Object.keys(S).length||Object.keys(H).length?' <button id="x" class="am">Xoá kết quả</button>':''}</p></div></section>`;
+  <section class="day-hang"><div class="tam"><p>Đèn trong phòng sáng dần khi bạn nhớ thêm câu. Làm đúng hết một bài thì bạn nhỏ của bài đó nở hoa trên đầu.</p><p style="margin-top:8px">${nutAm()}</p><p>Kết quả chỉ lưu trên máy của bạn.${Object.keys(S).length||Object.keys(H).length||Object.keys(LU).length?' <button id="x" class="am">Xoá kết quả</button>':''}</p></div></section>`;
   ganAm();
   // bạn thú nói một mẹo ngắn
   const ngan=NHO.filter(c=>c.y===undefined&&!/<|\[h/.test(c.c+c.da)&&c.da.length>5&&!/\(\d|^[\d,; ]+$/.test(c.da)&&!/không|sai|chưa|trừ|ngoại/i.test(c.c)&&c.c.length<64&&c.da.length<44&&c.m.length<90),L1=document.getElementById('loi');
@@ -399,16 +424,16 @@ function nha(){
   const T=[...M.querySelectorAll('.con-thu[data-g]')];
   T.forEach(e=>e.onclick=()=>{noi(e);keu([[660,0,.08],[880,.07,.12]]);if(!it.matches)e.firstElementChild.animate([{transform:'none'},{transform:'translateY(-26px) scale(.95,1.08)'},{transform:'scale(1.08,.92)'},{transform:'none'}],{duration:420})});
   noi(T[0]);
-  bam('tr',()=>hoc(con));bam('ht',()=>hoc(con));bam('h',()=>hoc(den,1));bam('tb',trangThu);bam('cn',trangCap);
+  bam('g1',trangGap);bam('g2',trangGap);bam('tr',()=>hoc(con));bam('ht',()=>hoc(con));bam('h',()=>hoc(den,1));bam('tb',trangThu);bam('cn',trangCap);
   bam('t',()=>bat(tron(ALL).slice(0,20),'20 câu trộn'));
   bam('d',()=>bat(tron(DS),'Đúng sai'));
   bam('gc',()=>bat(tron(GOC),'Câu đề cương ghi sai đáp án'));
   bam('s',()=>bat(tron(sai),'Làm lại câu sai'));
-  bam('x',()=>{if(confirm('Xoá hết kết quả và bầy thú đã lưu trên máy này?')){S={};H={};luu();luuH();try{localStorage.removeItem(KEY+'-thu')}catch(e){}docZ();nha()}});
+  bam('x',()=>{if(confirm('Xoá hết kết quả và bầy thú đã lưu trên máy này?')){S={};H={};luu();luuH();try{localStorage.removeItem(KEY+'-thu');localStorage.removeItem(KEY+'-luat')}catch(e){}docZ();docLU();nha()}});
   M.querySelectorAll('.muc').forEach(b=>b.onclick=()=>trangBai(+b.dataset.i));
   scrollTo(0,0);
 }
-new MutationObserver(()=>M.classList.toggle('nha',!!M.querySelector('.canh'))).observe(M,{childList:true});
+new MutationObserver(()=>{M.classList.toggle('nha',!!M.querySelector('.canh'));document.body.classList.toggle('dem',!!M.querySelector('.gap'))}).observe(M,{childList:true});
 let CHO=0;
 function trangThu(){
   const nhom=['ABD','ABd','AbD','Abd','aBD','aBd','abD','abd'].map(k=>[k,BO27.filter(g=>[...'ABD'].every((c,i)=>troi(g,c)===(k[i]===c)))]);
@@ -548,20 +573,20 @@ function capTiep(){
     document.getElementById('k').innerHTML=`<div class="day ${ok?'':'sai'}"><div><div class="to">${ok?'Đúng rồi!':'Nhầm rồi'}<small>${c[1]}</small></div><button class="nut" id="n">Tiếp</button></div></div>`;
     bam('n',capTiep);document.getElementById('n').focus({preventScroll:true})});
 }
-function bat(l,t){L=l;ten=t;I=0;R=[];C=CM=0;truoc=-1;cau()}
+function bat(l,t,lc=null){LC=lc;L=l;ten=t;I=0;R=[];C=CM=0;truoc=-1;cau()}
 addEventListener('resize',()=>{const v=document.getElementById('cv');if(v)veXich(v,R,L.length)});
 const dungSo=()=>R.filter(Boolean).length;
 function khung(than){
   M.innerHTML=`<div class="tren"><button id="v">Thoát</button><svg id="cv" role="img" aria-label="Câu ${I+1} trên ${L.length}"></svg><span>${I+1}/${L.length}</span></div>${than}<div id="k" aria-live="polite"></div>`;
   veXich(document.getElementById('cv'),R,L.length);
-  bam('v',nha);scrollTo(0,0);
+  bam('v',LC?trangGap:nha);scrollTo(0,0);
 }
 function xong(ok,chu,phu,xem){
   const q=L[I];R.push(ok);S[q.id]=ok?1:0;luu();
   C=ok?C+1:0;CM=Math.max(CM,C);
   veXich(document.getElementById('cv'),R,L.length);
   keu(ok?[[523,0,.15],[659,.1,.15],[784,.2,.3]]:[[220,0,.2],[165,.16,.35]]);
-  const p=[C>1?`Đúng ${C} câu liền`:'',ok?'Ghép khít thêm một cặp base':'',phu].filter(Boolean).join('. ');
+  const p=[C>1?`Đúng ${C} câu liền`:'',LC&&LC!=='thu'?'Luật: '+LC[3]:ok?'Ghép khít thêm một cặp base':'',phu].filter(Boolean).join('. ');
   document.getElementById('k').insertAdjacentHTML('beforeend',`<div class="day ${ok?'':'sai'}"><div><div class="to">${chu}${p?`<small>${p}</small>`:''}</div><button class="nut" id="n">${I+1<L.length?'Tiếp theo':'Kết quả'}</button></div></div>`);
   bam('n',()=>{I++;I<L.length?cau():het()});
   document.getElementById('n').focus({preventScroll:true});
@@ -605,6 +630,7 @@ function dungsai(q){
 }
 let GKQ;
 function het(){
+  if(LC&&LC!=='thu')return hetLuat();
   const n=dungSo(),sai=L.filter((q,i)=>!R[i]),t=n/L.length;
   M.innerHTML=`<div class="kq">${trung(t,GKQ=de1().join(''))}
   <p class="nho">${ten}</p><p class="diem">${n}<span>/</span>${L.length}</p>
@@ -612,8 +638,72 @@ function het(){
   <p>${t>=.5?`Bé mang kiểu gene ${GKQ}. `:''}${CM>1?`Dài nhất ${CM} câu đúng liền. `:''}${sai.length?`Còn ${sai.length} câu chưa đúng.`:''}</p>
   <p class="nho">Câu đúng sai chỉ tính là đúng khi đúng cả 4 ý.</p>
   <div class="hang">${sai.length?'<button class="nut" id="s">Làm lại câu sai</button>':''}<button class="nut ${sai.length?'phu':''}" id="v">Về trang chủ</button></div></div>`;
-  bam('s',()=>bat(tron(sai),'Làm lại câu sai'));bam('v',nha);scrollTo(0,0);
+  bam('s',()=>bat(tron(sai),'Làm lại câu sai'));bam('v',nha);if(LC==='thu')chiLuat();scrollTo(0,0);
   if(t>=.8)keu([[523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.6]]);
+}
+/* ---- Ôn gấp: gom 248 câu của đề cương về ít luật. LUAT = [mã, bài, tên, câu thần chú, [[thấy, chọn]], [mã câu]] ----
+   LU[mã]: 1 làm đúng ngay, 2 sai rồi sửa được, 0 còn sai */
+const LUAT=[["c1",0,"Đổi sang mạch bổ sung","A với T, G với C, rồi lật hai đầu",[["Mạch gốc 3’AGC5’","Mạch bổ sung 5’TCG3’"],["(A + G)/(T + C) mạch này bằng 2","Mạch kia bằng 1/2"],["%A = %T luôn đúng","DNA mạch kép"],["A<sub>1<\/sub> bù với","T<sub>2<\/sub>, không phải T<sub>1<\/sub>"]],["d93f798a","c1de41cd","f11c4218","1e49b417","808da799"]],["c14",0,"Đếm liên kết hydrogen","A – T hai gạch, G – C ba gạch",[["Số liên kết hydrogen H","2A + 3G"],["Hình có ba gạch nối","Cặp G – C"],["Đường của DNA","C<sub>5<\/sub>H<sub>10<\/sub>O<sub>4<\/sub>, của RNA là C<sub>5<\/sub>H<sub>10<\/sub>O<sub>5<\/sub>"]],["e1982a18","e9dd70a3"]],["c2",0,"Cấu trúc của gene","Điều hoà mở, mã hoá thân, kết thúc đóng",[["Vùng điều hoà","Đầu 3’ mạch gốc"],["Vùng kết thúc","Đầu 5’ mạch gốc"],["Mang thông tin protein","Vùng mã hoá, đoạn exon"],["Gene phân mảnh","Nhân thực (người, nấm men)"],["51 đoạn exon và intron","26 exon, 25 intron"]],["1520680c","617b21cc","102e84ed","2975f2d3","4b54e687","b0a9636d"]],["c5",0,"DNA khác RNA","DNA có T, RNA có U",[["Đơn phân của DNA","Nucleotide"],["Không có trong DNA","U"],["Bốn loại của RNA","A, U, G, C"]],["4125b749","9719047f","9a628c1d"]],["c15",0,"Hai nguyên tắc nhân đôi","Bổ sung để ghép đúng, bán bảo tồn để giữ một nửa",[["Một mạch cũ, một mạch mới","Bán bảo tồn"],["A ghép T, G ghép C","Bổ sung"],["Muốn kiểm chứng","Đánh dấu đồng vị N<sup>15<\/sup>, N<sup>14<\/sup>"],["Nơi nhân đôi ở động vật","Nhân và ti thể (không có lục lạp)"]],["32f6db5a","39908f15","16faada4","bdab83c9","919607b2","44303ac7"]],["c18",0,"Chạc tái bản","Mạch mới chỉ dài ra theo 5’→3’",[["DNA polymerase","Lắp nucleotide thành mạch mới"],["Vì sao một mạch bị ngắt quãng","Vì enzyme chỉ kéo dài 5’→3’"],["Khuôn 3’→5’","Mạch mới liên tục"],["Khuôn 5’→3’","Các đoạn Okazaki"],["Nối Okazaki","Ligase"]],["162301c5","b0ad54f","e3fc795a","d5c4f263"]],["c27",1,"Ba loại RNA","m là mã sao, t là đối mã, r là ribosome",[["Codon (mã sao)","mRNA"],["Anticodon (đối mã)","tRNA"],["Nhiều và bền nhất","rRNA"],["Đối mã của AUG","3’UAC5’, viết xuôi là 5’CAU3’"]],["b55ed6b9","7a56a956","9125524","9cd23535"]],["c33",1,"Phiên mã","Bám, tháo, đọc khuôn 3’→5’, viết RNA 5’→3’",[["Sản phẩm","RNA"],["Khuôn","Mạch gốc 3’→5’"],["Enzyme","RNA polymerase, tự tháo xoắn luôn"],["Việc đầu tiên","RNA polymerase bám vào vùng điều hoà"],["Ghi mRNA dài ra theo 3’→5’","Sai"]],["680f4654","1808d17b","7cc92ce","68449fa5","3fba87ee","866f8095","4c3e1f92"]],["c39",1,"Viết mRNA cho lẹ","Có T thì không phải RNA",[["Cho mạch gốc","Ghép bổ sung, A của gốc ra U, đảo hai đầu"],["Cho mạch bổ sung","Chép y nguyên, đổi T thành U"],["Hỏi mạch DNA mà đáp án có U","Loại"]],["c76c76ad","a646a2b1","b52e61cb","5379a992"]],["c42",1,"Dịch mã","Mở AUG, đóng UAA, UAG, UGA",[["Sản phẩm","Chuỗi polypeptide"],["Hoạt hoá amino acid ra","aa-tRNA"],["Amino acid mở đầu ở nhân thực","Met"],["Ở nhân sơ","foocmin-Met"],["Nhiều ribosome trên một mRNA","Tăng năng suất tổng hợp protein"],["Gene dài mà protein ngắn","Có intron, là nhân thực"]],["2dc70cae","e8384b75","a2f97e35","824da4d0","76743dec","512cdcb3"]],["c62",2,"Các phần của operon Lac","P rồi O rồi Z, Y, A. Còn R đứng ngoài",[["P (promoter)","Nơi RNA polymerase bám"],["O (operator)","Nơi protein ức chế bám"],["Z, Y, A","Gene cấu trúc, ra 3 loại protein"],["Gene điều hoà R","Không thuộc operon"]],["252e382b","979e6e46","97c943c9","f91239b3","f93a6251"]],["c63",2,"Có hay không có lactose","Không lactose thì khoá, có lactose thì mở",[["Không có lactose","Ức chế bám O, gene Z, Y, A nghỉ"],["Có lactose","Lactose gắn vào ức chế, operon chạy"],["Chất cảm ứng","Lactose"],["Gene R","Luôn chạy, có hay không có lactose"],["Không lactose mà vẫn chạy","Hỏng vùng O hoặc hỏng gene R"]],["ce50b5e0","f3f3d2ea","ac200d25","6bfee50c","eb63b584","418b969c"]],["c76",3,"Đột biến gene, đột biến điểm","Điểm là đúng một cặp",[["Một hay một số cặp nucleotide","Đột biến gene"],["Đúng một cặp","Đột biến điểm"],["Thêm cặp A – T","Tăng 2 liên kết"],["Thêm cặp G – C","Tăng 3 liên kết"],["Thay A – T bằng G – C","Tăng 1 liên kết"]],["b76ad8b1","6d060a16","94f2083c","fb2ef215","c895414b"]],["c83",3,"Thể đột biến","Phải lộ ra ngoài mới là thể đột biến",[["A thành a (đột biến lặn)","Phải đủ aa"],["b thành B (đột biến trội)","Chỉ cần có một B"],["Mang a nhưng là Aa","Chưa phải thể đột biến"]],["b002d8ff","abe24283","97d81e0f","e79548f2","f1ef9310"]],["c80",3,"Đếm ý đúng về đột biến gene","Thấy luôn, đều, chỉ thì nghi liền",[["Thay một cặp luôn làm kết thúc sớm","Sai"],["Phải có tác nhân mới đột biến","Sai, còn tự phát nữa"],["Mất cặp cuối gene thì mất phiên mã","Sai"],["Đột biến ở sau đoạn đang xét","Đoạn đó không đổi"]],["fb7393af","bc961266","28e3b88a","c121f871"]],["c101",4,"Mất, lặp, đảo, chuyển đoạn","Đếm chữ trước, coi thứ tự sau",[["Thiếu chữ","Mất đoạn"],["Chữ có hai lần","Lặp đoạn"],["Đủ chữ mà ngược","Đảo đoạn"],["Có chữ của NST khác","Chuyển đoạn"],["Cho mà không nhận lại","Chuyển đoạn không tương hỗ"],["Một chiếc mất, chiếc kia lặp","Trao đổi chéo không cân"]],["917b8c2","5487b53","942cb0ae","e1d680dd","f9e99a53","89b57b1d","d5b0b2c5","b2528b23","6028eb0f"]],["c100",4,"Đếm số NST","Tìm n trước, rồi cộng trừ",[["Số nhóm gene liên kết","n"],["Thể ba","2n + 1"],["Thể một","2n – 1"],["Tam bội","3n"],["Số loại thể một tối đa","n"]],["897d023e","40e2887d","267b4c4","2a47900a","587f0070","10d20e66","d37747a4","be67e675","4559c2e6"]],["c110",4,"Đa bội","Tự là cùng loài, dị là khác loài",[["Nhân đôi mà không chia","2n thành 4n"],["Giao tử n gặp 2n","3n"],["Giao tử 2n gặp 2n cùng loài","4n"],["Có NST của hai loài","Dị đa bội"],["AB thành AABB","Lai xa rồi đa bội hoá, song nhị bội"],["Luôn tăng vật chất di truyền","Đa bội"]],["86db0963","a9184163","3dd0dcf3","97ca1dce","b8560314","3868d0a8","a82c07cb","1c424116","21f3ebf9"]],["c111",4,"Đột biến NST hay hỏi","22 mất là ung thư máu, 21 dư là Down",[["Mất đoạn NST 22","Ung thư máu"],["Ba chiếc NST 21","Down"],["Lúa mạch tăng amylase, tạo gene mới","Lặp đoạn"],["Hai cặp, mỗi cặp hỏng một chiếc","Giao tử lành 1/2 × 1/2 = 1/4"]],["41021e2e","9950290b","b44d222e","a55e390b","c08c74d8"]],["c130",4,"Hệ gene và cấu trúc NST","Hệ gene là toàn bộ",[["Hệ gene","Toàn bộ vật chất di truyền"],["Hệ gene nhân thực","DNA trong nhân, ti thể, lục lạp"],["Từ nhỏ tới lớn","Nucleosome, sợi cơ bản, sợi nhiễm sắc, NST"]],["d05a91f5","c2bb8f5","c12805f5"]],["c136",5,"Cắt và nối gene","Giới hạn là kéo, ligase là keo",[["Cắt ở chỗ nhận biết đặc hiệu","Enzyme giới hạn"],["Nối DNA vào plasmid","Ligase"],["Kĩ thuật trung tâm","Tạo DNA tái tổ hợp"],["Cắt gene và thể truyền","Dùng cùng một enzyme, cắt cả hai"]],["98341c2f","a440c827","c63aebea","7f108aac","50f639a8","b8605f0d","dd649a14","8f949174","a22e6954"]],["c140",5,"Thể truyền","Xe nhỏ, tự nhân lên, có bảng tên",[["Thể truyền là","Plasmid hoặc virus"],["Phải có","Khả năng tự nhân đôi, chỗ cắt, gene đánh dấu"],["Gene đánh dấu","Để nhận ra tế bào đã nhận DNA"],["Càng lớn càng tốt","Sai"],["Plasmid có ở virus","Sai"]],["8bd14413","35a73e5b","2d6ee58d","f85af1e9","43571e90","d7ea23a7"]],["c146",5,"Các bước chuyển gene","Tách, cắt, nối, chuyển, chọn",[["CaCl<sub>2<\/sub> hoặc xung điện","Dãn màng để DNA chui vào"],["Trước khi nối","Cắt cả hai bằng cùng một enzyme"],["Động vật chuyển gene","Tiêm gene vào hợp tử lúc nhân non rồi cấy phôi"]],["45e240ba","317afcbc","ed511962","3f71942d","c51feb7a","cbf104a5"]],["c156",5,"Sản phẩm công nghệ gene","Thêm, sửa hay tắt gene đều là công nghệ gene",[["Gạo vàng β-carotene","Công nghệ gene"],["Cà chua chín chậm","Gene tạo ethylen bị bất hoạt"],["Insulin rẻ","Vi khuẩn mang gene người"],["Bò, cừu chuyển gene","Lấy sản phẩm trong sữa"],["Có gene kháng thuốc","Sống được trong thuốc"]],["5c63930e","cf6412a4","f9daf214","d8852ff4","44e5c4b2","94430c02"]],["c167",6,"Ưu thế lai","Ưu thế lai rõ nhất ở F<sub>1<\/sub>, đời sau giảm dần",[["Con lai vượt trội bố mẹ","Ưu thế lai"],["Phép lai cho ưu thế cao","Lai khác dòng thuần, AAbb × aaBB"],["Chuẩn bị quan trọng nhất","Tạo dòng thuần"],["Dùng F<sub>1<\/sub> làm giống","Không, vì đời sau phân li"]],["c30ad693","44d9bf6a","6ca30f4f","447aa761","35b53119","b412142","97fa5d2","2a65d7bf","3d398c67","77a23358"]],["c172",6,"Nhận mặt phép lai","Đổi vai là thuận nghịch, giống nhau là cận huyết",[["A làm bố rồi A làm mẹ","Lai thuận nghịch"],["Hai bên cùng kiểu gene","Cận huyết"],["Lúa IR8","Lai hữu tính"],["Cừu Dolly","Nhân bản vô tính"],["Biến dị tổ hợp","Cần sinh sản hữu tính"]],["2b560019","eb6b164","647e8269","2cac061c"]],["c165",6,"Tạo dòng thuần","Đếm cặp dị hợp rồi mũ lên",[["Số dòng thuần tối đa","2 mũ số cặp dị hợp"],["AabbDd","2 cặp, ra 4 dòng"],["Quy trình","Tạo dòng thuần, lai, chọn, làm thuần lại"]],["d6f3f797","35656b3b"]],["c233",7,"Trong nhóm trội có 2/3 dị hợp","Aa × Aa, bỏ aa đi, còn 1 AA và 2 Aa",[["Trong cây trội F<sub>2<\/sub>, dị hợp chiếm","2/3"],["Trội F<sub>2<\/sub> ngẫu phối, giao tử a","1/3"],["Con lặn khi đó","1/3 × 1/3 = 1/9"],["Chồng, vợ bình thường đều có em bệnh","2/3 × 2/3 × 1/4 = 1/9"]],["51b3a92f","c77fa02","2d9673be","b5e7a4e0"]],["c236",7,"Tính từng cặp rồi nhân","Tách ra từng cặp, xong nhân lại",[["Aa × Aa","3 kiểu gene, 1 : 2 : 1"],["Hai cặp cùng dị hợp","3 × 3 = 9 kiểu gene"],["bb × bb","Chỉ 1 kiểu"],["aaBB từ AaBb × AaBb","1/4 × 1/4 = 1/16"]],["dc91e63a","67625fc3","a77a15cc","35288123"]],["c235",7,"Giao phấn ngẫu nhiên","Tìm giao tử trước, nhân sau",[["Bước 1","Tính tỉ lệ giao tử a của cả nhóm"],["Bước 2","Con lặn = a × a"],["P là AA × Aa","a = 1/4, con lặn 1/16"]],["3dd395d2","87ad8992"]],["c243",7,"Liên kết và hoán vị gene","Hoán vị f, mỗi giao tử hoán vị f/2",[["Liên kết hoàn toàn","Dị hợp 2 cặp cho 2 loại giao tử"],["Có hoán vị","4 loại giao tử, F<sub>1<\/sub> có 10 kiểu gene"],["f = 40%, cơ thể BD/bd","BD = bd = 0,3, còn Bd = bD = 0,2"],["Kiểu AB/AB chiếm 1%","Giao tử AB = 0,1"]],["a0c6aed3","25005a81","29e329b","465f37ea"]],["c247",7,"Gene ngoài nhân","Con giống mẹ, khỏi tính",[["Gene ở tế bào chất","Con giống mẹ"],["Ai là mẹ","Cây được thụ phấn (nhận phấn)"],["Mẹ vàng","Con vàng hết, F<sub>2<\/sub> cũng vàng"]],["20fcbc7c","b2ee1543"]],["c249",7,"Thường biến và mức phản ứng","Môi trường đổi hình, không đổi gene",[["Do mùa, nhiệt độ, pH, ăn uống","Thường biến"],["Bạch tạng, lúa lùn","Do gene"],["Tính trạng số lượng","Mức phản ứng rộng"],["Tính trạng chất lượng","Mức phản ứng hẹp"],["Giống phản ứng hẹp nhất","Tối đa trừ tối thiểu nhỏ nhất"]],["2131a9d1","d588cf4d","7ddd6d72","5bd678f8","fbcc4a3b","10aef69f","39ae0078","5306a1ec"]],["c262",8,"Tần số allele","Đồng hợp cộng nửa dị hợp",[["Tần số A","AA + Aa/2"],["Tần số a","aa + Aa/2"],["Cho số cá thể","Chia cho tổng"],["Cho tỉ lệ 1 : 6 : 9","Tổng 16, A = (1 + 3)/16 = 0,25"],["36% cá thể mang a","AA = 64%"]],["f62e0799","f232fd94","7ef0147e","2e49bd7c","65ba4154","3e2f2a34","b1797856","7055fe8b"]],["c268",8,"Tự thụ phấn","Mỗi đời dị hợp còn một nửa",[["Aa sau n đời","Chia cho 2 mũ n"],["Phần Aa mất đi","Chia đều cho AA và aa"],["Tần số allele","Không đổi, tính ngay ở P"],["Hỏi trong cây trội","Chia cho AA + Aa"],["Từ F<sub>1<\/sub> đến F<sub>4<\/sub>","Chỉ 3 lần tự thụ"]],["f7265d0d","91c71f8e","14ace2f8","bb1ad01d"]],["c274",8,"Phả hệ","Bố mẹ lành sinh con bệnh thì bố mẹ Aa",[["Con bệnh, bố mẹ bình thường","Bệnh do gene lặn, bố mẹ Aa"],["Anh chị em bình thường của người đó","Mang gene bệnh 2/3"],["Aa × Aa sinh con gái không bệnh","3/4 × 1/2 = 3/8"],["2 trai lành và 1 gái bệnh","Nhân thêm 3 cách xếp"]],["a7682c88","56c02d","ac78d0b2","df615713","3a466c97"]],["c186",9,"Bằng chứng trực tiếp","Trực tiếp chỉ có hoá thạch",[["Trực tiếp","Hoá thạch"],["Giải phẫu, phôi, tế bào, phân tử","Gián tiếp"],["Loài nào có trước, có sau","Hoá thạch"],["Hoá thạch là gián tiếp","Sai"]],["e075cf15","3d1634d","4a02069","15b562db","34bcff11","ca3825b3","a5daf1f3"]],["c187",9,"Cái nào là hoá thạch","Tự nhiên giữ thì tính, người làm thì không",[["Sinh vật hoá đá, trong hổ phách, voi trong băng","Là hoá thạch"],["Xác ướp Pharaon, rìu đá","Không phải"],["Còn nguyên vẹn","Ướp trong băng"],["Thường gặp nhất","Từng phần như xương, vỏ hoá đá"],["Còn mới","Đo bằng carbon 14"],["Rất cổ","Đo bằng urani"]],["6c99c7a","319c3b80","72f2b604","5c4cbe18","acce8d1c","fb1c5df2","7fb560ea"]],["c195",10,"Cơ quan tương đồng","Cùng gốc, rẽ nhiều hướng",[["Cùng nguồn gốc","Tương đồng"],["Phản ánh","Tiến hoá phân li"],["Cánh dơi, tay người, chân ngựa","Tương đồng"],["Khác nhau về chi tiết","Do chọn lọc theo nhiều hướng"]],["c7c08a4a","bff3435c","af61b55a","d7acad0e","e56afece","fc490c46","48104961"]],["c200",10,"Cơ quan tương tự","Khác gốc, cùng việc",[["Cánh chim và cánh bướm","Tương tự"],["Mang cá và mang tôm","Tương tự"],["Phản ánh","Tiến hoá đồng quy"],["Vì sao giống nhau","Môi trường giống nhau, chọn lọc cùng hướng"],["Chứng minh họ hàng gần","Sai"]],["d7a51cb7","d8f252d3","c9595d41","b8fa0e8","89e9ad12","33f04b8c","d232bcf3","3fddb124","9c7a3e8b"]],["c204",10,"Cơ quan thoái hoá","Còn vết tích, hết việc",[["Ruột thừa, xương cụt, nhụy trong hoa đu đủ đực","Thoái hoá"],["Túi Kangguru, túi mật, tuyến nước bọt","Còn dùng, không phải"],["Vì sao còn tồn tại","Không gây hại, chưa đủ thời gian để mất"],["Mọc trở lại","Lại tổ"]],["b7d21fb9","f52dbeb6","ec42610f","b34c7bf8","6bd90f4f","6e2314e2","bd7d35e8","74ac9d27","6b9297b"]],["c208",11,"Tế bào hay phân tử","Nói “tế bào” là tế bào học, nói DNA hay protein là phân tử",[["Mọi loài cấu tạo từ tế bào","Tế bào học"],["Ti thể giống vi khuẩn","Tế bào học, phân tử"],["Chung mã di truyền, 20 amino acid","Phân tử"],["Giống chuỗi hemoglobin","Phân tử"],["Hoàn toàn giống nhau","Sai"]],["23ca94ac","e9271dcf","fffb381c","b2697ba0","83bdd08a","38679fa9","50783fe0","7edce24f"]],["c206",11,"Phôi, giải phẫu và họ hàng","Càng ít khác nhau, họ hàng càng gần",[["Giai đoạn phôi giống nhau","Phôi sinh học so sánh"],["Cùng kiểu xương chi","Giải phẫu so sánh"],["Gần người nhất","Tinh tinh"],["Dùng được cho mọi loài","Tế bào học và phân tử"],["Bảng % sai khác","Số nhỏ nhất là gần nhất"]],["3121dda5","dce496ee","d43c89a6","bf4944e","652be188","1f920934","e6fa87c","43afb839","c3df0ea8","3a60e9d6"]]],QID=Object.fromEntries(ALL.map(q=>[q.id,q])),THI=new Date(2026,11,31,12,45);
+let LU={},LC=null;const docLU=()=>{LU={};try{LU=JSON.parse(localStorage.getItem(KEY+'-luat'))||{}}catch(e){}};docLU();
+const luuLU=()=>{try{localStorage.setItem(KEY+'-luat',JSON.stringify(LU))}catch(e){}};
+const xongL=l=>LU[l[0]]>0,soXong=()=>LUAT.filter(xongL).length;
+const conGio=()=>{const p=Math.floor((THI-Date.now())/6e4);return p<=0||p>2880?'':(p>=60?Math.floor(p/60)+' giờ ':'')+(p%60?p%60+' phút':'')};
+// luật còn sai trước, rồi tới luật gỡ được nhiều câu nhất
+const thuTu=()=>LUAT.filter(l=>!xongL(l)).sort((a,b)=>(LU[a[0]]===0?0:1)-(LU[b[0]]===0?0:1)||b[5].length-a[5].length);
+function demDom(cao=190){
+  const n=soXong();let s='';
+  LUAT.forEach((l,i)=>{const x=16+(i*.7549+Math.sin(i*7)*.03+1)%1*566,y=16+(i*.5698+Math.sin(i*11)*.06+1)%1*(cao-90),k=xongL(l);s+=k?`<g class="dom" style="--c:${(i%7)*.4}s"><circle cx="${x}" cy="${y}" r="11" fill="#ffe04a" opacity=".28"/><circle cx="${x}" cy="${y}" r="5" fill="#ffe04a"/></g>`:`<circle cx="${x}" cy="${y}" r="3" fill="#7f8bd0"/>`});
+  return `<svg class="dom-sv" viewBox="0 0 600 ${cao}" role="img" aria-label="Đã sáng ${n} trên ${LUAT.length} con đom đóm">${s}<path d="M0 ${cao-46}Q150 ${cao-84} 320 ${cao-52}T600 ${cao-60}V${cao}H0z" fill="#23603f"/><path d="M0 ${cao-18}Q220 ${cao-48} 600 ${cao-22}V${cao}H0z" fill="#184a30"/><g transform="translate(470,${cao-108}) scale(.72)">${thuG(Z[Z.length-1],n===LUAT.length?'oa':'cuoi')}</g></svg>`;
+}
+function loiKhuyen(){
+  const h=new Date().getHours(),c=conGio(),x=soXong(),n=LUAT.length;
+  if(x===n)return 'Bạn đã qua hết các luật. Giờ chỉ cần lướt lại rồi nghỉ ngơi.';
+  if(!c)return 'Mỗi luật gỡ được nhiều câu cùng lúc. Học luật trước, làm câu sau.';
+  if(h>=22||h<5)return 'Khuya rồi. Học thêm vài luật thôi rồi ngủ, sáng dậy học tiếp. Ngủ đủ thì mới nhớ lâu.';
+  if(THI-Date.now()<72e5)return 'Sắp tới giờ rồi. Đừng học luật mới nữa, lướt lại một lượt là đủ.';
+  return 'Học luật còn thiếu trước. Chừa một tiếng cuối để lướt lại hết.';
+}
+const nutL=l=>`<button class="dl ${xongL(l)?'xong':LU[l[0]]===0?'yeu':''}" data-l="${l[0]}"><i></i><span><b>${l[2]}</b>${l[3]}</span><small>${LU[l[0]]===0?'còn sai':l[5].length+' câu'}</small></button>`;
+const ganL=()=>M.querySelectorAll('.dl').forEach(e=>e.onclick=()=>trangLuat(LUAT.find(l=>l[0]===e.dataset.l)));
+function trangGap(){
+  LC=null;const c=conGio(),x=soXong(),t=thuTu();
+  M.innerHTML=`<div class="gap"><div class="chan"><button id="v">Về trang chủ</button></div><h1>${c?`Còn ${c}`:'Ôn gấp'}</h1><p class="khuyen">${loiKhuyen()}</p>
+  ${demDom()}<p class="dem-so"><b>${x}/${LUAT.length} luật</b> Qua một luật thì sáng một con đom đóm.</p>
+  <div class="hang dai">${t.length?`<button class="nut" id="t">${x?'Học luật tiếp theo':'Học luật đầu tiên'}</button>`:''}<button class="nut ${t.length?'phu':''}" id="lu">Lướt chót ${LUAT.length} luật</button><button class="nut phu" id="ts">Thử sức 24 câu</button></div>
+  <p class="nho">Chưa biết mình yếu chỗ nào thì làm “Thử sức” trước: mỗi bài 2 câu, xong trang chỉ ra luật cần học.</p>
+  ${DB.map((d,i)=>`<h2>${d.t}</h2><div class="dls">${LUAT.filter(l=>l[1]===i).map(nutL).join('')}</div>`).join('')}</div>`;
+  bam('v',nha);bam('t',()=>trangLuat(t[0]));bam('lu',luot);bam('ts',()=>bat(DB.flatMap(d=>tron(d.q.filter(q=>q.k==='mc')).slice(0,2)),'Thử sức 24 câu','thu'));ganL();scrollTo(0,0);
+}
+const bangL=l=>`<div class="bl">${l[4].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+const chonCau=l=>{const h=q=>S[q.id]===0?0:S[q.id]===undefined?1:2;return tron(l[5].map(i=>QID[i])).sort((a,b)=>h(a)-h(b))};
+function trangLuat(l){
+  const n=Math.min(3,l[5].length);
+  M.innerHTML=`<div class="gap"><div class="chan"><button id="v">Các luật</button></div><div class="luat"><div class="tl-dau"><div><span class="nhan">${DB[l[1]].t}</span><h1>${l[2]}</h1></div>${oBai(l[1],0)}</div><p class="chu-l">${l[3]}</p><p class="cot"><span>Đề có</span><span>Chọn, nhớ</span></p>${bangL(l)}</div>
+  <div class="hang dai"><button class="nut" id="t">Thử ngay ${n} câu</button>${l[5].length>n?`<button class="nut phu" id="h">Làm hết ${l[5].length} câu</button>`:''}</div></div>`;
+  bam('v',trangGap);bam('t',()=>bat(chonCau(l).slice(0,3),l[2],l));bam('h',()=>bat(chonCau(l),l[2],l));scrollTo(0,0);
+}
+function hetLuat(){
+  const l=LC,sai=L.filter((q,i)=>!R[i]),ok=!sai.length,cu=LU[l[0]];LU[l[0]]=ok?(cu===0||cu===2?2:1):0;luuLU();
+  const t=thuTu().filter(x=>x!==l);
+  M.innerHTML=`<div class="gap"><div class="chan"><button id="v">Các luật</button></div><h1>${ok?'Qua luật này!':`Đúng ${dungSo()}/${L.length} câu`}</h1><p class="khuyen">${ok?(LU[l[0]]===2?'Lúc nãy sai, giờ sửa được rồi. Lướt chót sẽ nhắc lại luật này trước.':'Thêm một con đom đóm sáng.'):'Đọc lại luật một lần, rồi làm lại câu sai.'}</p>
+  ${ok?demDom():`<div class="luat"><p class="chu-l">${l[3]}</p>${bangL(l)}</div>`}
+  <div class="hang dai">${ok?'':'<button class="nut" id="s">Làm lại câu sai</button>'}${t.length?`<button class="nut ${ok?'':'phu'}" id="t">Luật tiếp: ${t[0][2]}</button>`:ok?'<button class="nut" id="lu">Lướt chót</button>':''}</div></div>`;
+  bam('v',trangGap);bam('s',()=>bat(tron(sai),l[2],l));bam('t',()=>trangLuat(t[0]));bam('lu',luot);scrollTo(0,0);
+  if(ok)keu([[523,0,.2],[659,.15,.2],[784,.3,.4]]);
+}
+// lướt chót: che cột phải, luật từng sai lên đầu
+function luot(){
+  const k=l=>LU[l[0]]===0?0:LU[l[0]]===2?1:2,ds=[...LUAT].sort((a,b)=>k(a)-k(b)),y=ds.filter(l=>k(l)<2).length;
+  M.innerHTML=`<div class="gap"><div class="chan"><button id="v">Các luật</button></div><h1>Lướt chót</h1><p class="khuyen">Đọc bên trái, nói đáp án trong đầu rồi bấm để mở.${y?` ${y} luật bạn từng sai nằm trên cùng.`:''}</p><div class="hang"><button class="am" id="mh">Mở hết</button></div>
+  <div class="luots">${ds.map(l=>`<section class="luat"><h3>${l[2]}${k(l)<2?'<i>từng sai</i>':''}</h3><p class="chu-l">${l[3]}</p><div class="bang">${l[4].map(([a,b])=>`<button class="dong" aria-expanded="false"><span>${a}</span><span class="che">${b}</span></button>`).join('')}</div></section>`).join('')}</div></div>`;
+  ganDong();bam('v',trangGap);let mo=false;bam('mh',()=>{mo=!mo;M.querySelectorAll('.dong').forEach(e=>e.setAttribute('aria-expanded',mo));document.getElementById('mh').textContent=mo?'Che hết':'Mở hết'});scrollTo(0,0);
+}
+// sau bài thử sức: chỉ ra luật cần học
+function chiLuat(){
+  const sai=new Set(L.filter((q,i)=>!R[i]).map(q=>q.id)),y=LUAT.filter(l=>l[5].some(i=>sai.has(i)));
+  y.forEach(l=>LU[l[0]]=0);luuLU();
+  M.querySelector('.kq').insertAdjacentHTML('beforeend',y.length?`<h2>Học ${y.length} luật này trước</h2><div class="dls">${y.map(nutL).join('')}</div>`:'');
+  ganL();const v=document.getElementById('v');v.textContent='Về phần ôn gấp';v.onclick=trangGap;
 }
 nha();
 </script>
